@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# psite — Personal Portfolio
 
-## Getting Started
+A minimal, data-driven developer portfolio built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, and **shadcn/ui**. 
 
-First, run the development server:
+Rather than hardcoding project entries, the application dynamically fetches, filters, and normalizes public repository data directly from the GitHub REST API on the server.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Architecture & Key Decisions
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Server-Side Data Fetching & DTO Mapping:** Repository fetching and filtering run exclusively on the server (`server-only`), stripping unnecessary API payload fields into lightweight Data Transfer Objects (`ProjectInfo`) before crossing the Server/Client component boundary.
+- **Caching & Rate-Limit Resilience:** Uses Next.js ISR (`revalidate: 3600`) to cache GitHub API responses and minimize upstream requests, paired with graceful error boundaries and UI fallback alerts.
+- **Strict Client Isolation:** Interactive UI state (Embla vertical carousel controls and slide indexing) is isolated inside dedicated `"use client"` leaf components, keeping the main page layout and data layer server-rendered.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Tech Stack
 
-## Learn More
+- **Framework:** Next.js *v16.4.6* (App Router)
+- **Language:** TypeScript *v5.0.0*
+- **Styling & UI:** Tailwind CSS *v4.3.3*, shadcn/ui (Luma style) *v4.23.1*, Lucide Icons *v1.86.0*
+- **Deployment:** Vercel
 
-To learn more about Next.js, take a look at the following resources:
+## Local Setup
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Prerequisites
+- [Node.js](https://nodejs.org/en) *v20 or higher* & **npm**
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Setup
+1. **Clone the repository**
+    ```bash
+    git clone https://github.com/aestxz/psite.git
+    cd psite
+    ```
+2. **Install dependencies and start a local server with npm**
+    ```bash
+    npm install
+    npm run dev
+    ```
+3. **Open your browser** and navigate to `http://localhost:3000`
