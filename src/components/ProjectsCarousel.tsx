@@ -99,14 +99,14 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
         opts={{ align: "start" }}
         orientation="vertical"
         setApi={setApi}
-        className="flex items-center gap-3"
+        className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto"
       >
         <div className="w-full sm:w-90">
           {/* Fixed height is required by Embla to calculate vertical slide snap points */}
-          <CarouselContent className="h-72.5">
-            {projects.map((value: any, index: any) => (
-              <CarouselItem key={index} className="basis-full">
-                <ProjectTab {...value} />
+          <CarouselContent className="h-48">
+            {projects.map((project) => (
+              <CarouselItem key={project.url} className="basis-full">
+                <ProjectTab {...project} />
               </CarouselItem>
             ))}
           </CarouselContent>
