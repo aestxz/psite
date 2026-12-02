@@ -4,6 +4,8 @@ A minimal, data-driven developer portfolio built with **Next.js (App Router)**, 
 
 Rather than hardcoding project entries, the application dynamically fetches, filters, and normalizes public repository data directly from the GitHub REST API on the server.
 
+**Live demo:** [psite-kohl.vercel.app](https://psite-kohl.vercel.app/)
+
 ---
 
 ## Architecture & Key Decisions
