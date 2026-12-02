@@ -1,5 +1,5 @@
 import "server-only";
-import { profileInfo } from "@/data/profile.info";
+import { profileInfo } from "@/data/profile-info";
 
 export interface ProjectInfo {
     name: string,

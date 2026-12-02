@@ -10,9 +10,9 @@ import {
     CardAction
 } from "@/components/ui/card";
 
-import { ProfileInfo } from "@/data/profile.info";
+import { ProfileInfo } from "@/data/profile-info";
 import { parseMarkdownToJsx } from "@/tools/md-parser";
-import { LinkInfo } from "@/data/profile.links";
+import { LinkInfo } from "@/data/profile-links";
 
 interface ProfileCardProps extends ProfileInfo {
     linkedin: LinkInfo,

@@ -1,8 +1,8 @@
 import { ProjectCarousel } from "@/components/ProjectsCarousel";
 import { ProfileCard } from "@/components/ProfileCard";
 
-import { links } from "@/data/profile.links";
-import { profileInfo } from "@/data/profile.info";
+import { links } from "@/data/profile-links";
+import { profileInfo } from "@/data/profile-info";
 import { fetchProjects, ProjectInfo } from "@/tools/repo-fetcher";
 
 const projects: ProjectInfo[] = await fetchProjects();
