@@ -8,6 +8,11 @@ const inter = Inter({subsets:['latin'],variable:'--font-sans'});
 export const metadata: Metadata = {
   title: "Portfolio",
   description: "Personal portfolio!",
+  openGraph: {
+    title: "Portfolio",
+    description: "Personal portfolio for aestxz.",
+    images: "https://github.com/aestxz.png",
+  }
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
