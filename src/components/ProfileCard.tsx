@@ -25,7 +25,7 @@ interface ProfileCardProps extends ProfileInfo {
 */
 export function ProfileCard({ realName, username, image, description, about, linkedin, github }: ProfileCardProps) {
     return (
-        <div className="flex flex-col items-center gap-4">
+        <div className="flex flex-col items-center gap-4 w-full sm:w-auto">
             <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400">
                 About me
             </h2>
