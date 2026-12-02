@@ -4,7 +4,7 @@ export interface LinkInfo {
     url: string,
 }
 
-export const links: {[k:string]: LinkInfo} = {
+export const links = {
     linkedin: {
         name: "LinkedIn",
         icon: "/icons/linkedin_icon.svg",
