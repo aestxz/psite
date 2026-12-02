@@ -113,7 +113,7 @@ export function ProjectCarousel({ projects }: ProjectCarouselProps) {
         </div>
 
         {/* Override shadcn's default absolute positioning to stack controls side-by-side */}
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-row sm:flex-col gap-2">
           <CarouselPrevious className="static translate-x-0 translate-y-0" />
           <CarouselNext className="static translate-x-0 translate-y-0" />
         </div>
